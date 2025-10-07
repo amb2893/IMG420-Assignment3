@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://dht62tkwoki23"]
+
+[ext_resource type="Script" uid="uid://nqmlg8o0uukw" path="res://Boid.cs" id="1_cwpja"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cwpja"]
+radius = 94.4299
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur8rf"]
+size = Vector2(61, 23)
+
+[node name="Boid" type="CharacterBody2D"]
+script = ExtResource("1_cwpja")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(1, 0.827451, 0, 1)
+polygon = PackedVector2Array(-27, -10, -27, 13, 28, 0)
+uv = PackedVector2Array(-67.9997, -40, -70.6664, 8.66667, 197.334, 5.33334)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, 11, -27, -7, 23, -1)
+
+[node name="DetectionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_cwpja")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-8.5, -2)
+scale = Vector2(6.65, 5.7)
+
+[node name="BulletDetector" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletDetector"]
+position = Vector2(-1.5, 1.5)
+shape = SubResource("RectangleShape2D_ur8rf")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="BoidExitedScreen"]
